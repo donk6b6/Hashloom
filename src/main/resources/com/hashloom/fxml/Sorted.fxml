@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CustomMenuItem?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.SortedController"
+            stylesheets="@../css/app.css"
+            prefWidth="1180.0"
+            prefHeight="760.0">
+
+    <!-- 左側可收合側邊欄（對齊 1_22.jpg，預設收合如 1_21.jpg） -->
+    <left>
+        <VBox fx:id="sidebarPane"
+              styleClass="sidebar-pane"
+              prefWidth="236.0"
+              minWidth="200.0"
+              visible="false"
+              managed="false">
+            <HBox styleClass="sidebar-header" alignment="CENTER_LEFT">
+                <Button onAction="#handleToggleSidebar" styleClass="brand-toggle-button">
+                    <graphic>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <StackPane styleClass="app-icon-box">
+                                <ImageView fitWidth="32.0" fitHeight="32.0" preserveRatio="true" smooth="true" pickOnBounds="true">
+                                    <image>
+                                        <Image url="@../icons/hashloom.png"/>
+                                    </image>
+                                </ImageView>
+                            </StackPane>
+                            <Label text="Hashloom" styleClass="brand-title"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="sidebar-footer" spacing="6.0">
+                <Button fx:id="manageTagsButton"
+                        text="管理標籤 / Global Tags"
+                        styleClass="sidebar-nav-button"
+                        maxWidth="Infinity"
+                        graphicTextGap="10.0"
+                        onAction="#handleOpenManageTags">
+                    <graphic>
+                        <Region styleClass="icon-tag"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="settingButton"
+                        text="設定 / Settings"
+                        styleClass="sidebar-nav-button"
+                        maxWidth="Infinity"
+                        graphicTextGap="10.0"
+                        onAction="#handleOpenSetting">
+                    <graphic>
+                        <Region styleClass="icon-gear"/>
+                    </graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- 主內容區（頂部工具列 + 載入／篩選橫幅 + 縮圖網格） -->
+    <center>
+        <BorderPane>
+            <top>
+                <VBox spacing="0.0">
+                    <!-- 頂部導覽工具列（對齊 1_21.jpg / 1_22.jpg / 2_2.jpg） -->
+                    <HBox styleClass="toolbar-bar" alignment="CENTER_LEFT" spacing="12.0">
+                        <Button fx:id="collapsedBrandButton"
+                                styleClass="brand-toggle-button"
+                                minWidth="-Infinity"
+                                onAction="#handleToggleSidebar">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <StackPane styleClass="app-icon-box">
+                                        <ImageView fitWidth="32.0" fitHeight="32.0" preserveRatio="true" smooth="true" pickOnBounds="true">
+                                            <image>
+                                                <Image url="@../icons/hashloom.png"/>
+                                            </image>
+                                        </ImageView>
+                                    </StackPane>
+                                    <Label text="Hashloom" styleClass="brand-title"/>
+                                </HBox>
+                            </graphic>
+                        </Button>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button fx:id="searchButton"
+                                text="Search tags..."
+                                styleClass="search-bar-trigger"
+                                graphicTextGap="10.0"
+                                prefWidth="400.0"
+                                minWidth="120.0"
+                                maxWidth="520.0"
+                                HBox.hgrow="SOMETIMES"
+                                onAction="#handleOpenSearch">
+                            <graphic>
+                                <Region styleClass="icon-search"/>
+                            </graphic>
+                        </Button>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button fx:id="chooseFolderButton"
+                                text="+  Choose Folder"
+                                styleClass="button-tonal"
+                                minWidth="-Infinity"
+                                onAction="#handleChooseFolder"/>
+
+                        <MenuButton fx:id="sortMenuButton"
+                                    text="Date Descending"
+                                    styleClass="sort-menu-button"
+                                    minWidth="-Infinity">
+                            <items>
+                                <CustomMenuItem hideOnClick="true">
+                                    <content>
+                                        <ToggleButton fx:id="dateDescToggle"
+                                                      text="Date Descending（日期遞減）"
+                                                      styleClass="sort-menu-toggle"
+                                                      prefWidth="210.0"/>
+                                    </content>
+                                </CustomMenuItem>
+                                <CustomMenuItem hideOnClick="true">
+                                    <content>
+                                        <ToggleButton fx:id="dateAscToggle"
+                                                      text="Date Ascending（日期遞增）"
+                                                      styleClass="sort-menu-toggle"
+                                                      prefWidth="210.0"/>
+                                    </content>
+                                </CustomMenuItem>
+                                <CustomMenuItem hideOnClick="true">
+                                    <content>
+                                        <ToggleButton fx:id="equalWidthToggle"
+                                                      text="Equal Width（等寬排序）"
+                                                      styleClass="sort-menu-toggle"
+                                                      prefWidth="210.0"/>
+                                    </content>
+                                </CustomMenuItem>
+                                <CustomMenuItem hideOnClick="true">
+                                    <content>
+                                        <ToggleButton fx:id="equalHeightToggle"
+                                                      text="Equal Height（等高排序）"
+                                                      styleClass="sort-menu-toggle"
+                                                      prefWidth="210.0"/>
+                                    </content>
+                                </CustomMenuItem>
+                            </items>
+                        </MenuButton>
+                    </HBox>
+
+                    <!-- 背景增量掃描與算圖進度橫幅（對齊 2_2.jpg） -->
+                    <VBox fx:id="statusBannerBox"
+                          styleClass="status-banner"
+                          spacing="6.0"
+                          visible="false"
+                          managed="false">
+                        <VBox.margin>
+                            <Insets top="14.0" right="20.0" bottom="0.0" left="20.0"/>
+                        </VBox.margin>
+
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
+                            <Region styleClass="icon-sync"/>
+
+                            <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                <Label fx:id="incrementalNoticeLabel"
+                                       text=""
+                                       styleClass="subtitle-label"
+                                       visible="false"
+                                       managed="false"/>
+
+                                <HBox fx:id="progressRow"
+                                      alignment="CENTER_LEFT"
+                                      spacing="12.0"
+                                      visible="false"
+                                      managed="false">
+                                    <ProgressBar fx:id="aiProgressBar"
+                                                 progress="0.0"
+                                                 maxWidth="Infinity"
+                                                 HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="progressTextLabel"
+                                           text="背景計算中..."
+                                           styleClass="caption-label"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Search 篩選狀態橫幅 -->
+                    <HBox fx:id="filterBannerBox"
+                          styleClass="filter-banner"
+                          alignment="CENTER_LEFT"
+                          spacing="12.0"
+                          visible="false"
+                          managed="false">
+                        <VBox.margin>
+                            <Insets top="12.0" right="20.0" bottom="0.0" left="20.0"/>
+                        </VBox.margin>
+                        <Label text="篩選中" styleClass="step-badge"/>
+                        <Label fx:id="filterSummaryLabel"
+                               text=""
+                               styleClass="subtitle-label"
+                               wrapText="true"
+                               HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="clearSearchFilterButton"
+                                text="清除篩選 / Clear"
+                                styleClass="button-pill-small"
+                                onAction="#handleClearSearchFilter"/>
+                    </HBox>
+                </VBox>
+            </top>
+
+            <center>
+                <ScrollPane fx:id="galleryScrollPane"
+                            fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            vbarPolicy="AS_NEEDED">
+                    <content>
+                        <VBox fx:id="galleryContainer" spacing="16.0">
+                            <padding>
+                                <Insets top="18.0" right="20.0" bottom="18.0" left="20.0"/>
+                            </padding>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+
+    <!-- 底部全域狀態列（跨全寬，對齊 1_21.jpg / 1_22.jpg / 2_2.jpg） -->
+    <bottom>
+        <HBox styleClass="status-footer-bar" alignment="CENTER_LEFT" spacing="14.0">
+            <HBox alignment="CENTER_LEFT" spacing="7.0">
+                <Region fx:id="statusDotRegion" styleClass="status-dot-stay"/>
+                <Label fx:id="systemStatusLabel" text="狀態：stay" styleClass="body-label"/>
+            </HBox>
+            <Label fx:id="imageCountLabel" text="共 0 張圖片" styleClass="label-muted"/>
+            <Label fx:id="selectedInfoLabel" text="未選取圖片" styleClass="caption-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="hardwareModeLabel" text="GPU Mode (DirectML • micro-batch 32)" styleClass="label-muted"/>
+        </HBox>
+    </bottom>
+</BorderPane>

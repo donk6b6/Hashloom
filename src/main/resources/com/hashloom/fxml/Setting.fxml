@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.SettingController"
+            stylesheets="@../css/app.css"
+            prefWidth="640.0"
+            prefHeight="480.0">
+
+    <top>
+        <HBox styleClass="toolbar-bar" alignment="CENTER_LEFT" spacing="10.0">
+            <StackPane styleClass="app-icon-box">
+                <ImageView fitWidth="32.0" fitHeight="32.0" preserveRatio="true" smooth="true" pickOnBounds="true">
+                    <image>
+                        <Image url="@../icons/hashloom.png"/>
+                    </image>
+                </ImageView>
+            </StackPane>
+            <Region styleClass="icon-gear"/>
+            <Label text="系統設定 / Settings" styleClass="brand-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="feedbackLabel" text="" styleClass="caption-label"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets top="18.0" right="24.0" bottom="16.0" left="24.0"/>
+            </padding>
+
+            <VBox styleClass="surface-panel" spacing="8.0">
+                <padding>
+                    <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                </padding>
+                <Label text="啟動設定 / Startup" styleClass="section-label"/>
+                <CheckBox fx:id="firstTimeCheckBox"
+                          text="下次啟動顯示新手引導（isFirstTime）"/>
+                <Label fx:id="firstTimeStateLabel"
+                       text=""
+                       styleClass="caption-label"/>
+            </VBox>
+
+            <VBox styleClass="surface-panel" spacing="10.0" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="已綁定資料夾清單 / Bound Folders" styleClass="section-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="folderCountLabel" text="0 個資料夾" styleClass="caption-label"/>
+                </HBox>
+
+                <ListView fx:id="boundFoldersListView" VBox.vgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button fx:id="toggleScopeButton"
+                            text="切換掃描範圍 / Toggle Scope"
+                            onAction="#handleToggleSelectedScope"/>
+                    <Button fx:id="removeFolderButton"
+                            text="移除選取資料夾 / Remove"
+                            onAction="#handleRemoveSelectedFolder"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="toolbar-bar" alignment="CENTER_RIGHT" spacing="10.0">
+            <Button fx:id="reloadButton"
+                    text="重新載入 / Reload"
+                    onAction="#handleReloadSettings"/>
+            <Button fx:id="closeButton"
+                    text="關閉 / Close"
+                    cancelButton="true"
+                    onAction="#handleClose"/>
+            <Button fx:id="saveButton"
+                    text="儲存設定 / Save"
+                    styleClass="button-primary"
+                    defaultButton="true"
+                    onAction="#handleSaveSettings"/>
+        </HBox>
+    </bottom>
+</BorderPane>

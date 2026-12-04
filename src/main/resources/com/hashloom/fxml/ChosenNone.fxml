@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.ChosenNoneController"
+            stylesheets="@../css/app.css"
+            styleClass="dialog-root"
+            prefWidth="460.0"
+            prefHeight="240.0">
+
+    <!-- 嚴格對齊 7 _2.jpg 左側 ChosenNone 錯誤提示視窗（適配 460x240 不裁切） -->
+    <center>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="16.0" right="22.0" bottom="14.0" left="22.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane styleClass="dialog-icon-circle">
+                    <Label text="ⓘ" styleClass="subtitle-label"/>
+                </StackPane>
+
+                <VBox spacing="1.0">
+                    <Label text="資料夾未包含支援圖片" styleClass="dialog-title-cn"/>
+                    <HBox alignment="BASELINE_LEFT" spacing="8.0">
+                        <Label text="No Supported Images Found" styleClass="dialog-title-en"/>
+                        <Label text="[ ChosenNone ]" styleClass="code-tag-label"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="3.0">
+                <Label text="所選資料夾內無任何支援格式的圖片檔案。（支援格式：JPEG, PNG, WEBP, JFIF）。"
+                       styleClass="body-label"
+                       wrapText="true"/>
+                <Label text="請確認路徑或選擇其他資料夾。"
+                       styleClass="body-label"
+                       wrapText="true"/>
+                <Label fx:id="folderPathLabel"
+                       text=""
+                       styleClass="caption-label"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <Button text="取消 / Cancel"
+                        styleClass="button-ghost"
+                        onAction="#handleClose"/>
+                <Button fx:id="confirmButton"
+                        text="重新選擇 / Choose Another"
+                        styleClass="button-primary"
+                        defaultButton="true"
+                        cancelButton="true"
+                        onAction="#handleClose"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

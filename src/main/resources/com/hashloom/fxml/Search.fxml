@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.SearchController"
+            stylesheets="@../css/app.css"
+            prefWidth="860.0"
+            prefHeight="580.0">
+
+    <!-- 頂部標題列（對齊 5_2.jpg） -->
+    <top>
+        <HBox styleClass="toolbar-bar" alignment="CENTER_LEFT" spacing="10.0">
+            <Region styleClass="icon-search-dark"/>
+            <Label text="Search" styleClass="brand-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="clearFilterButton"
+                    text="清除篩選 / Clear"
+                    onAction="#handleClearFilter"/>
+            <Button fx:id="applySearchButton"
+                    text="執行篩選 / Filter"
+                    styleClass="button-primary"
+                    defaultButton="true"
+                    onAction="#handleApplySearch"/>
+            <Button fx:id="closeButton"
+                    text="關閉 / Close"
+                    cancelButton="true"
+                    onAction="#handleClose"/>
+        </HBox>
+    </top>
+
+    <!-- 中央篩選條件卡片 + 結果預覽網格（對齊 5_2.jpg） -->
+    <center>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets top="16.0" right="20.0" bottom="12.0" left="20.0"/>
+            </padding>
+
+            <!-- 多條件標籤篩選主卡片 -->
+            <VBox styleClass="surface-panel" spacing="12.0">
+                <padding>
+                    <Insets top="16.0" right="18.0" bottom="14.0" left="18.0"/>
+                </padding>
+
+                <Label text="多條件標籤篩選 / Multi-Condition Tag Filter" styleClass="subtitle-label"/>
+
+                <ScrollPane fx:id="conditionsScrollPane"
+                            fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            vbarPolicy="AS_NEEDED"
+                            minHeight="152.0"
+                            prefViewportHeight="176.0"
+                            VBox.vgrow="SOMETIMES">
+                    <content>
+                        <VBox fx:id="conditionsContainer" spacing="10.0">
+                            <padding>
+                                <Insets top="2.0" right="4.0" bottom="2.0" left="2.0"/>
+                            </padding>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button fx:id="addConditionButton"
+                            text="+  新增條件組 / Add Condition Group"
+                            onAction="#handleAddConditionGroup"/>
+                </HBox>
+
+                <Region styleClass="divider-line"/>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <Label fx:id="resultFeedbackLabel"
+                           text=""
+                           styleClass="body-label"/>
+                </HBox>
+            </VBox>
+
+            <!-- 下方條件摘要與篩選結果縮圖預覽區（對齊 5_2.jpg） -->
+            <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label fx:id="queryPreviewLabel"
+                           text="目前條件：未指定（將顯示全部已算完圖片）"
+                           styleClass="subtitle-label"
+                           wrapText="true"
+                           HBox.hgrow="ALWAYS"/>
+                    <Label text="等寬排序  |  Date Descending" styleClass="caption-label"/>
+                </HBox>
+
+                <ScrollPane fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            vbarPolicy="AS_NEEDED"
+                            VBox.vgrow="ALWAYS">
+                    <content>
+                        <FlowPane fx:id="matchedPreviewFlowPane"
+                                  hgap="12.0"
+                                  vgap="12.0">
+                            <padding>
+                                <Insets top="4.0" right="4.0" bottom="6.0" left="2.0"/>
+                            </padding>
+                        </FlowPane>
+                    </content>
+                </ScrollPane>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- 底部狀態列（對齊 5_2.jpg） -->
+    <bottom>
+        <HBox styleClass="status-footer-bar" alignment="CENTER_LEFT" spacing="8.0">
+            <Region styleClass="status-dot-stay"/>
+            <Label fx:id="searchStatusFooterLabel"
+                   text="篩選狀態: stay • 僅篩選已算完（done）圖片，算圖期間亦可即時篩選"
+                   styleClass="caption-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="GPU Mode (DirectML)" styleClass="caption-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>

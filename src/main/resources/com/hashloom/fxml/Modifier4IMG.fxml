@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.Modifier4IMGController"
+            stylesheets="@../css/app.css"
+            prefWidth="920.0"
+            prefHeight="600.0">
+
+    <!-- 雙欄式檢視與標籤編輯版面（嚴格對齊 6_2.jpg） -->
+    <center>
+        <HBox spacing="0.0">
+            <!-- 左側欄：圖片預覽區、檔名標題與縮放控制 -->
+            <VBox styleClass="modifier-left-pane" spacing="12.0" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="16.0" right="22.0" bottom="14.0" left="22.0"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button text="‹"
+                            styleClass="button-ghost"
+                            onAction="#handleClose"/>
+                    <Label fx:id="fileNameLabel"
+                           text="-"
+                           styleClass="subtitle-label"/>
+                    <Label fx:id="headerStatusBadge"
+                           text=""
+                           styleClass="status-badge"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label fx:id="zoomPercentLabel"
+                           text="100%"
+                           styleClass="body-label"/>
+                    <Button text="−"
+                            styleClass="button-ghost"
+                            onAction="#handleZoomOut"/>
+                    <Button text="+"
+                            styleClass="button-ghost"
+                            onAction="#handleZoomIn"/>
+                    <Button text="[ ]"
+                            styleClass="button-ghost"
+                            onAction="#handleZoomReset"/>
+                </HBox>
+
+                <StackPane fx:id="imagePreviewPane"
+                           styleClass="modifier-preview-canvas"
+                           minHeight="280.0"
+                           VBox.vgrow="ALWAYS">
+                    <VBox fx:id="previewGraphicBox" alignment="CENTER" spacing="10.0">
+                        <Region styleClass="icon-image-placeholder-xl"/>
+                        <HBox alignment="CENTER" spacing="8.0">
+                            <Label fx:id="previewExtLabel" text="IMG" styleClass="section-label"/>
+                            <Label fx:id="previewDimensionLabel" text="" styleClass="label-muted"/>
+                        </HBox>
+                    </VBox>
+                </StackPane>
+
+                <VBox spacing="3.0">
+                    <HBox spacing="12.0" alignment="CENTER_LEFT">
+                        <Label fx:id="filePathLabel" text="-" styleClass="tile-meta" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="dateCreateLabel" text="建立日期：-" styleClass="tile-meta"/>
+                        <Label fx:id="statusDetailLabel" text="狀態：-" styleClass="tile-meta"/>
+                    </HBox>
+                    <Label fx:id="imageHashLabel" text="Hash：-" styleClass="tile-meta"/>
+                </VBox>
+            </VBox>
+
+            <!-- 右側欄：圖片詳情與標籤編輯（對齊 6_2.jpg） -->
+            <VBox styleClass="modifier-right-pane"
+                  spacing="12.0"
+                  prefWidth="376.0"
+                  minWidth="320.0"
+                  maxWidth="420.0">
+                <padding>
+                    <Insets top="18.0" right="22.0" bottom="18.0" left="22.0"/>
+                </padding>
+
+                <Label text="圖片詳情與標籤編輯 / Image Details &amp; Tags"
+                       styleClass="subtitle-label"
+                       wrapText="true"/>
+
+                <Region styleClass="divider-line"/>
+
+                <!-- 當前標籤區 -->
+                <VBox spacing="8.0">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="當前標籤 / Current Tags" styleClass="section-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="activeTagCountLabel" text="0 個標籤" styleClass="caption-label"/>
+                    </HBox>
+
+                    <FlowPane fx:id="activeTagsFlowPane"
+                              hgap="8.0"
+                              vgap="8.0"
+                              minHeight="32.0"/>
+                </VBox>
+
+                <!-- 新增與點選編輯標籤區 -->
+                <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="新增標籤 / Add Tag" styleClass="section-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="availableTagCountLabel" text="共 0 個標籤" styleClass="caption-label"/>
+                    </HBox>
+
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <HBox styleClass="icon-input-box"
+                              alignment="CENTER_LEFT"
+                              spacing="6.0"
+                              HBox.hgrow="ALWAYS">
+                            <Region styleClass="icon-tag"/>
+                            <TextField fx:id="tagFilterField"
+                                       promptText="輸入標籤名稱... (按 Enter 新增)"
+                                       styleClass="borderless-field"
+                                       onAction="#handleQuickApplyTypedTag"
+                                       HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <Button text="+ 新增 / Add"
+                                styleClass="button-primary"
+                                minWidth="-Infinity"
+                                onAction="#handleQuickApplyTypedTag"/>
+                    </HBox>
+
+                    <ScrollPane styleClass="tags-box-scroll"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="AS_NEEDED"
+                                VBox.vgrow="ALWAYS">
+                        <content>
+                            <FlowPane fx:id="allTagsFlowPane" hgap="8.0" vgap="8.0">
+                                <padding>
+                                    <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+                                </padding>
+                            </FlowPane>
+                        </content>
+                    </ScrollPane>
+
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label fx:id="editStatusLabel"
+                               text="尚未修改標籤"
+                               styleClass="caption-label"
+                               wrapText="true"
+                               HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="resetButton"
+                                text="重設"
+                                styleClass="button-pill-small"
+                                minWidth="-Infinity"
+                                onAction="#handleResetChanges"/>
+                        <Button fx:id="saveButton"
+                                text="儲存變更"
+                                styleClass="button-primary-small"
+                                minWidth="-Infinity"
+                                defaultButton="true"
+                                onAction="#handleSaveChanges"/>
+                    </HBox>
+                </VBox>
+
+                <Region styleClass="divider-line"/>
+
+                <!-- 底部操作按鈕群（對齊 6_2.jpg；前兩顆依 Rule.md 保留純 UI 無系統操作） -->
+                <VBox spacing="8.0">
+                    <Button fx:id="copyImageButton"
+                            text="複製圖片到剪貼簿 / Copy Image"
+                            graphicTextGap="8.0"
+                            maxWidth="Infinity"
+                            onAction="#handleCopyImagePlaceholder">
+                        <graphic>
+                            <Region styleClass="icon-copy"/>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="openFileLocationButton"
+                            text="開啟檔案位置 / Open File Location"
+                            maxWidth="Infinity"
+                            onAction="#handleOpenFileLocationPlaceholder"/>
+
+                    <Button fx:id="closeButton"
+                            text="關閉 / Close"
+                            styleClass="button-primary"
+                            cancelButton="true"
+                            maxWidth="Infinity"
+                            onAction="#handleClose"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

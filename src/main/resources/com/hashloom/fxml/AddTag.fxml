@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.AddTagController"
+            stylesheets="@../css/app.css"
+            styleClass="dialog-root, addtag-modal-card"
+            prefWidth="640.0"
+            prefHeight="480.0">
+
+    <!-- 標題與步驟說明區（對齊 3_2.jpg 與 4_2.jpg） -->
+    <top>
+        <VBox spacing="4.0">
+            <padding>
+                <Insets top="16.0" right="24.0" bottom="4.0" left="24.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Region fx:id="headerLeadIcon" styleClass="icon-folder"/>
+                <Label fx:id="headerTitleLabel"
+                       text="匯入資料夾 (Add Folder • Step 1 of 2)"
+                       styleClass="title-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="stepBadgeLabel"
+                       text="STEP 1 / 2"
+                       styleClass="step-badge"/>
+            </HBox>
+
+            <Label fx:id="headerSubtitleLabel"
+                   text="選擇要管理的資料夾範圍，系統將自動掃描支援格式並建立索引。"
+                   styleClass="label-muted"
+                   wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <!-- Part 1: 資料夾選擇與掃描範圍（嚴格對齊 3_2.jpg） -->
+            <VBox fx:id="part1Pane" spacing="10.0" minHeight="0.0">
+                <padding>
+                    <Insets top="8.0" right="24.0" bottom="16.0" left="24.0"/>
+                </padding>
+
+                <VBox styleClass="dashed-drop-zone" alignment="CENTER" spacing="10.0" VBox.vgrow="SOMETIMES">
+                    <Region styleClass="icon-folder-large"/>
+
+                    <Button fx:id="browseFolderButton"
+                            text="選擇資料夾 / Choose Folder"
+                            graphicTextGap="8.0"
+                            maxWidth="Infinity"
+                            onAction="#handleBrowseFolder">
+                        <graphic>
+                            <Region styleClass="icon-folder"/>
+                        </graphic>
+                    </Button>
+
+                    <HBox styleClass="selected-path-bar" alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="已選路徑:" styleClass="caption-label" minWidth="-Infinity"/>
+                        <TextField fx:id="folderPathField"
+                                   promptText="請點擊上方選擇資料夾，或直接輸入路徑..."
+                                   styleClass="path-inline-field"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button text="change"
+                                styleClass="button-pill-small"
+                                minWidth="-Infinity"
+                                onAction="#handleBrowseFolder"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="掃描範圍 / Scan Scope" styleClass="section-label"/>
+                    <RadioButton fx:id="currentFolderOnlyRadio"
+                                 text="僅掃描當前資料夾 (Scan current folder only)"/>
+                    <RadioButton fx:id="includeSubfoldersRadio"
+                                 text="掃描當前資料夾及其所有子資料夾 (Scan current folder and all subfolders)"/>
+                </VBox>
+
+                <HBox styleClass="info-callout-box" alignment="TOP_LEFT" spacing="8.0">
+                    <Label text="ⓘ" styleClass="section-label" minWidth="-Infinity"/>
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label text="多資料夾追加模式：此路徑將寫入本地 config.json，後續啟動自動增量掃描新圖。絕對不修改您的原始圖檔。"
+                               styleClass="caption-label"
+                               wrapText="true"/>
+                        <Label text="支援格式: JPEG, PNG, WEBP, JFIF"
+                               styleClass="caption-label"/>
+                    </VBox>
+                </HBox>
+
+                <HBox fx:id="importProgressBox"
+                      alignment="CENTER_LEFT"
+                      spacing="8.0"
+                      visible="false"
+                      managed="false">
+                    <ProgressIndicator prefWidth="18.0" prefHeight="18.0" minWidth="18.0" minHeight="18.0"/>
+                    <Label fx:id="importProgressLabel"
+                           text="正在背景讀取圖片 EXIF 與計算 SHA-256..."
+                           styleClass="caption-label"
+                           wrapText="true"/>
+                </HBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button fx:id="skipToPart2Button"
+                            text="略過資料夾選擇，直接管理標籤"
+                            styleClass="button-ghost"
+                            minWidth="-Infinity"
+                            onAction="#handleSkipFolderToPart2"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="part1CancelButton"
+                            text="取消 / Cancel"
+                            cancelButton="true"
+                            onAction="#handlePart1Cancel"/>
+                    <Button fx:id="part1ConfirmButton"
+                            text="確認 / Confirm"
+                            styleClass="button-primary"
+                            defaultButton="true"
+                            onAction="#handlePart1Confirm"/>
+                </HBox>
+            </VBox>
+
+            <!-- Part 2: 現有全域標籤檢視與選填新增（嚴格對齊 4_2.jpg） -->
+            <VBox fx:id="part2Pane" spacing="10.0" minHeight="0.0" visible="false" managed="false">
+                <padding>
+                    <Insets top="8.0" right="24.0" bottom="16.0" left="24.0"/>
+                </padding>
+
+                <VBox spacing="6.0" minHeight="0.0" VBox.vgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0" minHeight="-Infinity">
+                        <Label text="現有全域標籤 / Existing Global Tags" styleClass="section-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="existingTagCountLabel"
+                               text="共 0 個全域標籤"
+                               styleClass="caption-label"/>
+                    </HBox>
+
+                    <ScrollPane fx:id="existingTagsScrollPane"
+                                styleClass="tags-box-scroll"
+                                fitToWidth="true"
+                                hbarPolicy="NEVER"
+                                vbarPolicy="AS_NEEDED"
+                                minHeight="80.0"
+                                prefHeight="140.0"
+                                VBox.vgrow="ALWAYS">
+                        <content>
+                            <FlowPane fx:id="existingTagsFlowPane"
+                                      hgap="8.0"
+                                      vgap="8.0">
+                                <padding>
+                                    <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                                </padding>
+                            </FlowPane>
+                        </content>
+                    </ScrollPane>
+                </VBox>
+
+                <VBox spacing="5.0" minHeight="-Infinity">
+                    <Label text="新增全域標籤 / Add New Global Tag" styleClass="section-label"/>
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <HBox styleClass="icon-input-box"
+                              alignment="CENTER_LEFT"
+                              spacing="6.0"
+                              HBox.hgrow="ALWAYS">
+                            <Region styleClass="icon-tag"/>
+                            <TextField fx:id="newTagField"
+                                       promptText="輸入新標籤名稱 (例如: 水彩, 特寫)..."
+                                       styleClass="borderless-field"
+                                       HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <Button text="+ 新增 / Add"
+                                minWidth="-Infinity"
+                                onAction="#handlePreviewPendingTag"/>
+                    </HBox>
+
+                    <Label fx:id="tagValidationHintLabel"
+                           text="新增標籤會標記既有圖片為 need update，背景補算新標籤特徵。"
+                           styleClass="caption-label"
+                           wrapText="true"/>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="8.0" minHeight="-Infinity">
+                    <Label fx:id="importSummaryLabel"
+                           text="資料夾內含 0 張圖片"
+                           styleClass="body-label"
+                           minWidth="-Infinity"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="part2SkipButton"
+                            text="不了，先匯入再說 / Skip for now"
+                            minWidth="-Infinity"
+                            onAction="#handlePart2Skip"/>
+                    <Button fx:id="part2ConfirmButton"
+                            text="完成並匯入 / Complete &amp; Import"
+                            styleClass="button-primary"
+                            minWidth="-Infinity"
+                            onAction="#handlePart2Confirm"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

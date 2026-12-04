@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hashloom.ui.controller.GuidanceController"
+            stylesheets="@../css/app.css"
+            prefWidth="760.0"
+            prefHeight="520.0">
+
+    <center>
+        <VBox alignment="CENTER" spacing="18.0" maxWidth="640.0">
+            <padding>
+                <Insets top="28.0" right="28.0" bottom="28.0" left="28.0"/>
+            </padding>
+
+            <VBox styleClass="surface-panel" spacing="16.0">
+                <padding>
+                    <Insets top="26.0" right="30.0" bottom="24.0" left="30.0"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <StackPane styleClass="app-icon-box">
+                        <ImageView fitWidth="32.0" fitHeight="32.0" preserveRatio="true" smooth="true" pickOnBounds="true">
+                            <image>
+                                <Image url="@../icons/hashloom.png"/>
+                            </image>
+                        </ImageView>
+                    </StackPane>
+                    <VBox alignment="CENTER_LEFT" spacing="2.0">
+                        <Label text="歡迎使用 Hashloom" styleClass="title-label"/>
+                    </VBox>
+                </HBox>
+
+                <Region styleClass="divider-line"/>
+
+                <VBox spacing="10.0">
+                    <VBox styleClass="surface-subtle" spacing="4.0">
+                        <padding>
+                            <Insets top="10.0" right="14.0" bottom="10.0" left="14.0"/>
+                        </padding>
+                        <Label text="1. 非破壞性儲存 / Non-Destructive Indexing" styleClass="section-label"/>
+                        <Label text="Hashloom 絕對不會修改您的原始圖檔，僅於本地建立輕量索引與標籤關聯。"
+                               styleClass="label-muted"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <VBox styleClass="surface-subtle" spacing="4.0">
+                        <padding>
+                            <Insets top="10.0" right="14.0" bottom="10.0" left="14.0"/>
+                        </padding>
+                        <Label text="2. 邊算邊用 / Browse While Computing" styleClass="section-label"/>
+                        <Label text="匯入大量圖片時，背景分批計算特徵與標籤；算圖期間可透過 Search 即時篩選已算完圖片，完成後自動刷新主網格。"
+                               styleClass="label-muted"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <VBox styleClass="surface-subtle" spacing="4.0">
+                        <padding>
+                            <Insets top="10.0" right="14.0" bottom="10.0" left="14.0"/>
+                        </padding>
+                        <Label text="3. 多條件標籤篩選與排序 / Multi-Condition Filter &amp; Sort" styleClass="section-label"/>
+                        <Label text="支援組內 AND、組間 OR 條件篩選，以及等寬、等高、建立日期遞減／遞增排序。"
+                               styleClass="label-muted"
+                               wrapText="true"/>
+                    </VBox>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                    <Button fx:id="startButton"
+                            text="開始使用 / Get Started"
+                            styleClass="button-primary"
+                            defaultButton="true"
+                            onAction="#handleCloseGuidance"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,25 @@
+# Excluded documentation and large model weights (>100 MB GitHub limit)
+doc/
+models/
+
+# Maven build & installer outputs
+target/
+
+# IDE & OS files
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & local runtime files
+*.log
+*.db
+*.db-shm
+*.db-wal
